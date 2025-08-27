@@ -17,11 +17,11 @@ const files = {
 };
 
 const content = {
-  productBrief: `# Dossier Product Brief
+  productBrief: `# Docomply Product Brief
 
-Dossier turns messy documents into evidence-backed structured actions.
+Docomply turns messy documents into evidence-backed structured actions.
 
-Dossier is a local-first, governed document intelligence platform for finance, healthcare, and enterprise operations. It reads PDFs, scans, images, tables, and handwriting-like sources; extracts structured fields; links each result to evidence; routes exceptions to review; and exports an auditable action bundle.
+Docomply is a local-first, governed document intelligence platform for finance, healthcare, and enterprise operations. It reads PDFs, scans, images, tables, and handwriting-like sources; extracts structured fields; links each result to evidence; routes exceptions to review; and exports an auditable action bundle.
 
 Pilot value:
 - Raise field-level accuracy and required-field completion.
@@ -29,11 +29,11 @@ Pilot value:
 - Keep humans in control for consequential actions.
 - Preserve provenance, provider versions, review decisions, approvals, and export references.
 `,
-  pitchDeck: `# Dossier Pilot Pitch Deck
+  pitchDeck: `# Docomply Pilot Pitch Deck
 
 1. Messy documents still block enterprise workflows.
 2. OCR alone is not enough because workflows need validation, review, and audit.
-3. Dossier is local-first governed document intelligence.
+3. Docomply is local-first governed document intelligence.
 4. The pipeline probes, parses, extracts, validates, repairs, reviews, approves, and exports.
 5. Finance demo: invoice/application to evidence-backed payment or loan draft.
 6. Healthcare demo: intake/prescription/form to approved HIS/EMR draft.
@@ -123,7 +123,7 @@ Known limits:
 - Full Model Registry install lifecycle and PDF viewer production hardening remain upcoming milestones.
 
 Buyer takeaway:
-Dossier can run a cross-industry enterprise pilot with local-first processing, evidence-backed outputs, human approval, export bundles, and measurable benchmark evidence.
+Docomply can run a cross-industry enterprise pilot with local-first processing, evidence-backed outputs, human approval, export bundles, and measurable benchmark evidence.
 `
 };
 

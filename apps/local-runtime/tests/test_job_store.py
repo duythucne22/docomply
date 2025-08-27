@@ -1,7 +1,7 @@
 from pathlib import Path
 
-from dossier_runtime.job_store import JobStore
-from dossier_runtime.models import RunRecord
+from docomply_runtime.job_store import JobStore
+from docomply_runtime.models import RunRecord
 
 
 def test_job_store_persists_runs(tmp_path: Path) -> None:

@@ -7,7 +7,7 @@ export function DesktopTopbar({ title, runtimeLabel, runtimeError }: { title: st
         <span className="window-dot window-dot--green" />
       </div>
       <button className="icon-button menu-button" aria-label="Toggle navigation"><span /><span /><span /></button>
-      <div className="app-wordmark">Dossier</div>
+      <div className="app-wordmark">docomply</div>
       <div className="app-product-name">{title}</div>
       <div className={`runtime-state ${runtimeError ? "runtime-state--error" : ""}`}>
         <span className="runtime-dot" />

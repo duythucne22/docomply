@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import type { SampleFixture } from "@dossier/sample-data";
+import type { SampleFixture } from "@docomply/sample-data";
 
 export function FixtureSummaryCard({ fixture }: { fixture: SampleFixture }) {
   return (

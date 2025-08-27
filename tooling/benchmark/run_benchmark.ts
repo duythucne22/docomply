@@ -1,4 +1,4 @@
-import { sampleFixtures, type SampleFixture } from "@dossier/sample-data";
+import { sampleFixtures, type SampleFixture } from "@docomply/sample-data";
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";

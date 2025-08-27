@@ -1,4 +1,4 @@
-import type { PipelineStep, RetryPolicy, RunMode } from "@dossier/contracts";
+import type { PipelineStep, RetryPolicy, RunMode } from "@docomply/contracts";
 import { createPipelinePlan, type PipelinePlan } from "./pipeline-step.js";
 
 export function createRunPlan(mode: RunMode): PipelinePlan {

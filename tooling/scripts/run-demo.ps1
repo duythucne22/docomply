@@ -8,7 +8,7 @@ try {
     pnpm benchmark
 
     Write-Host ""
-    Write-Host "Starting Dossier desktop in Tauri dev mode..."
+    Write-Host "Starting docomply desktop in Tauri dev mode..."
     powershell -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "dev.ps1") -Tauri
 }
 finally {

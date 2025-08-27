@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
 
-app = FastAPI(title="Dossier Cloud Gateway")
+app = FastAPI(title="Docomply Cloud Gateway")
 
 
 class EvaluationUsageRequest(BaseModel):
@@ -27,7 +27,7 @@ def list_catalog():
             },
             {
                 "id": "local_image_ocr",
-                "name": "Dossier Local Image OCR",
+                "name": "Docomply Local Image OCR",
                 "type": "local_adapter",
                 "capabilities": ["image_ocr", "scan_ocr"],
                 "requires_network": False,

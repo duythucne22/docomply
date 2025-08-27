@@ -1,3 +1,3 @@
-import { sampleWorkspaceRecord } from "@dossier/sample-data";
+import { sampleWorkspaceRecord } from "@docomply/sample-data";
 
 export const sampleWorkspaceData = sampleWorkspaceRecord;

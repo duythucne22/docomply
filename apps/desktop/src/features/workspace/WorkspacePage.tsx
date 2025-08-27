@@ -201,7 +201,7 @@ export function WorkspacePage() {
           }
         >
           <article className="document-paper document-paper--runtime" aria-label="Document preview">
-            <div className="runtime-page-kicker">DOSSIER SOURCE ARTIFACT</div>
+            <div className="runtime-page-kicker">docomply SOURCE ARTIFACT</div>
             <div className="runtime-page-title">{fallbackWorkspace.documentTitle}</div>
             <div className="runtime-page-meta">{documentMeta}</div>
             <div className="runtime-page-block"><strong>Artifact</strong><span>{artifactRef ?? "Run or import a document to bind an artifact."}</span></div>

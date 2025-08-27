@@ -1,4 +1,4 @@
-import type { RunStatus } from "@dossier/contracts";
+import type { RunStatus } from "@docomply/contracts";
 
 const transitions: Record<RunStatus, RunStatus[]> = {
   created: ["queued"],

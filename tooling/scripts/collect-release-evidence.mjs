@@ -18,8 +18,8 @@ export const evidenceRelativePaths = {
     "apps/desktop/e2e/regression.spec.ts-snapshots/settings-1440x960-chromium-win32.png"
   ],
   installers: [
-    "apps/desktop/src-tauri/target/release/bundle/msi/Dossier_0.1.0_x64_en-US.msi",
-    "apps/desktop/src-tauri/target/release/bundle/nsis/Dossier_0.1.0_x64-setup.exe"
+    "apps/desktop/src-tauri/target/release/bundle/msi/docomply_0.1.0_x64_en-US.msi",
+    "apps/desktop/src-tauri/target/release/bundle/nsis/docomply_0.1.0_x64-setup.exe"
   ],
   salesPacket: {
     productBrief: "artifacts/release-evidence/sales/product_brief.md",
@@ -75,8 +75,8 @@ export function collectReleaseEvidence(options = {}) {
       "pnpm build",
       "cargo test --manifest-path apps\\desktop\\src-tauri\\Cargo.toml",
       "pnpm exec playwright test",
-      "pnpm --filter @dossier/benchmark bench",
-      "pnpm -F @dossier/desktop tauri:build"
+      "pnpm --filter @docomply/benchmark bench",
+      "pnpm -F @docomply/desktop tauri:build"
     ],
     benchmark: {
       json: fileRecord(repoRoot, evidenceRelativePaths.benchmarkJson),

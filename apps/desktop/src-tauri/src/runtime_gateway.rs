@@ -11,7 +11,7 @@ use uuid::Uuid;
 use std::os::windows::process::CommandExt;
 
 const FALLBACK_RUNTIME_PORT: u16 = 47821;
-const RUNTIME_TOKEN_HEADER: &str = "x-dossier-runtime-token";
+const RUNTIME_TOKEN_HEADER: &str = "x-docomply-runtime-token";
 #[cfg(windows)]
 const CREATE_NO_WINDOW: u32 = 0x0800_0000;
 
@@ -74,7 +74,7 @@ impl RuntimeGateway {
 
         RuntimeBootstrap {
             command: python_exe,
-            args: vec!["-m".to_string(), "dossier_runtime".to_string()],
+            args: vec!["-m".to_string(), "docomply_runtime".to_string()],
             working_directory: self.runtime_root.display().to_string(),
             base_url: self.base_url(),
             port: self.port,
@@ -112,13 +112,13 @@ impl RuntimeGateway {
         let mut command = Command::new(python_exe);
         command
             .arg("-m")
-            .arg("dossier_runtime")
+            .arg("docomply_runtime")
             .current_dir(&self.runtime_root)
             .env("PYTHONPATH", "src")
-            .env("DOSSIER_RUNTIME_HOST", "127.0.0.1")
-            .env("DOSSIER_RUNTIME_PORT", self.port.to_string())
-            .env("DOSSIER_RUNTIME_TOKEN", &self.launch_token)
-            .env("DOSSIER_STATE_ROOT", state_dir.display().to_string())
+            .env("docomply_RUNTIME_HOST", "127.0.0.1")
+            .env("docomply_RUNTIME_PORT", self.port.to_string())
+            .env("docomply_RUNTIME_TOKEN", &self.launch_token)
+            .env("docomply_STATE_ROOT", state_dir.display().to_string())
             .stdin(Stdio::null())
             .stdout(Stdio::null())
             .stderr(Stdio::null());

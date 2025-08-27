@@ -3,7 +3,7 @@ import { StandardPageShell } from "../../app/layout/StandardPageShell.js";
 
 export function SettingsPage() {
   const [concurrency, setConcurrency] = useState("4");
-  const [storagePath, setStoragePath] = useState("~/.dossier/storage");
+  const [storagePath, setStoragePath] = useState("~/.docomply/storage");
   const [network, setNetwork] = useState("Local-first");
 
   return (
@@ -17,7 +17,7 @@ export function SettingsPage() {
         <section className="settings-section">
           <div className="settings-section__intro">
             <h2>Runtime & execution</h2>
-            <p>Control how Dossier runs pipelines on this device.</p>
+            <p>Control how docomply runs pipelines on this device.</p>
           </div>
           <div className="settings-section__rows">
             <div className="settings-row" style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", cursor: "default" }}>

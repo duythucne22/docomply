@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import type { SampleFixture } from "@dossier/sample-data";
+import type { SampleFixture } from "@docomply/sample-data";
 import {
   createDesktopGateway,
   type DesktopDocumentRecord,

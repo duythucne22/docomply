@@ -1,4 +1,4 @@
-export interface DossierKeyboardEvent {
+export interface docomplyKeyboardEvent {
   key: string;
   ctrlKey?: boolean;
   metaKey?: boolean;
@@ -6,7 +6,7 @@ export interface DossierKeyboardEvent {
   shiftKey?: boolean;
 }
 
-export interface DossierAction {
+export interface docomplyAction {
   id: string;
   label: string;
   shortcut?: string;
@@ -17,10 +17,10 @@ export interface DossierAction {
 }
 
 export interface ActionRegistry {
-  all(): DossierAction[];
-  enabled(): DossierAction[];
+  all(): docomplyAction[];
+  enabled(): docomplyAction[];
   execute(id: string): Promise<void>;
-  findByKeyboardEvent(event: DossierKeyboardEvent): DossierAction | undefined;
+  findByKeyboardEvent(event: docomplyKeyboardEvent): docomplyAction | undefined;
 }
 
 function normalizeShortcut(shortcut: string): string {
@@ -39,7 +39,7 @@ function normalizeShortcut(shortcut: string): string {
     .join("+");
 }
 
-function eventToShortcut(event: DossierKeyboardEvent): string {
+function eventToShortcut(event: docomplyKeyboardEvent): string {
   const parts: string[] = [];
   if (event.ctrlKey) parts.push("Ctrl");
   if (event.metaKey) parts.push("Meta");
@@ -49,7 +49,7 @@ function eventToShortcut(event: DossierKeyboardEvent): string {
   return parts.join("+");
 }
 
-function isEnabled(action: DossierAction): boolean {
+function isEnabled(action: docomplyAction): boolean {
   return !action.disabled?.();
 }
 
@@ -57,7 +57,7 @@ export function formatShortcut(shortcut: string): string {
   return normalizeShortcut(shortcut);
 }
 
-export function createActionRegistry(actions: DossierAction[]): ActionRegistry {
+export function createActionRegistry(actions: docomplyAction[]): ActionRegistry {
   return {
     all() {
       return actions;

@@ -6,7 +6,7 @@ function pct(value: number): string {
 
 export function renderBenchmarkReport(report: BenchmarkReport): string {
   return [
-    "# Dossier benchmark",
+    "# docomply benchmark",
     "",
     `- Field-level accuracy: ${pct(report.metrics.fieldLevelAccuracy)}`,
     `- Required-field completion: ${pct(report.metrics.requiredFieldCompletion)}`,

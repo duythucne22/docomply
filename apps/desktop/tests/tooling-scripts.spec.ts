@@ -46,12 +46,12 @@ describe("cross-platform tooling scripts", () => {
 
   it("collects release evidence into an ignored local artifact manifest", () => {
     const repoRoot = resolve(import.meta.dirname, "../../..");
-    const outDir = mkdtempSync(join(tmpdir(), "dossier-release-evidence-"));
+    const outDir = mkdtempSync(join(tmpdir(), "docomply-release-evidence-"));
     const result = collectReleaseEvidence({ repoRoot, outDir });
 
     expect(result.manifestPath).toContain("release_manifest.json");
     expect(result.manifest.git.head).toEqual(expect.any(String));
-    expect(result.manifest.verificationCommands).toContain("pnpm --filter @dossier/benchmark bench");
+    expect(result.manifest.verificationCommands).toContain("pnpm --filter @docomply/benchmark bench");
     expect(result.manifest.screenshots).toHaveLength(4);
     expect(result.manifest.benchmark.markdown.path).toContain("benchmark_report.md");
     expect(result.manifest.salesPacket.productBrief.path).toContain("product_brief.md");

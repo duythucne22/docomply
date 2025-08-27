@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from dossier_runtime.runner import RuntimeRunner
+from docomply_runtime.runner import RuntimeRunner
 
 
 def test_runner_creates_run_and_emits_event(tmp_path: Path) -> None:

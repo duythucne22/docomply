@@ -48,13 +48,13 @@ importers:
 
   apps/desktop:
     dependencies:
-      '@dossier/contracts':
+      '@docomply/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
-      '@dossier/sample-data':
+      '@docomply/sample-data':
         specifier: workspace:*
         version: link:../../packages/sample-data
-      '@dossier/ui-kit':
+      '@docomply/ui-kit':
         specifier: workspace:*
         version: link:../../packages/ui-kit
       '@tauri-apps/api':
@@ -96,13 +96,13 @@ importers:
 
   packages/pipeline-core:
     dependencies:
-      '@dossier/contracts':
+      '@docomply/contracts':
         specifier: workspace:*
         version: link:../contracts
 
   packages/provider-sdk:
     dependencies:
-      '@dossier/contracts':
+      '@docomply/contracts':
         specifier: workspace:*
         version: link:../contracts
       zod:
@@ -119,7 +119,7 @@ importers:
 
   tooling/benchmark:
     dependencies:
-      '@dossier/sample-data':
+      '@docomply/sample-data':
         specifier: workspace:*
         version: link:../../packages/sample-data
 

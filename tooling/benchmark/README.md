@@ -1,4 +1,4 @@
-# Dossier benchmark harness
+# docomply benchmark harness
 
 This harness scores bundled sample fixtures with pilot-oriented metrics:
 
@@ -10,7 +10,7 @@ This harness scores bundled sample fixtures with pilot-oriented metrics:
 
 Current scope:
 
-- uses bundled fixtures from `@dossier/sample-data`
+- uses bundled fixtures from `@docomply/sample-data`
 - reports baseline expectations for the three demo industries
 - keeps the scoring contract stable so later model swaps can plug into the same evaluation surface
 

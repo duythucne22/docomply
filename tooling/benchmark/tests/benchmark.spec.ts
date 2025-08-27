@@ -123,12 +123,12 @@ describe("benchmark harness", () => {
 
   it("writes release evidence artifacts for benchmark runs", () => {
     const report = runBenchmark();
-    const outDir = mkdtempSync(join(tmpdir(), "dossier-benchmark-"));
+    const outDir = mkdtempSync(join(tmpdir(), "docomply-benchmark-"));
     const paths = writeBenchmarkArtifacts(report, outDir);
 
     expect(existsSync(paths.jsonPath)).toBe(true);
     expect(existsSync(paths.markdownPath)).toBe(true);
-    expect(readFileSync(paths.markdownPath, "utf-8")).toContain("Dossier benchmark");
+    expect(readFileSync(paths.markdownPath, "utf-8")).toContain("docomply benchmark");
     expect(JSON.parse(readFileSync(paths.jsonPath, "utf-8"))).toMatchObject({
       metrics: expect.any(Object),
       observations: expect.any(Array)

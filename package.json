@@ -1,14 +1,14 @@
 {
-  "name": "dossier",
+  "name": "docomply",
   "version": "0.1.0",
   "private": true,
   "packageManager": "pnpm@11.7.0",
   "type": "module",
   "scripts": {
-    "benchmark": "pnpm --filter @dossier/benchmark bench",
+    "benchmark": "pnpm --filter @docomply/benchmark bench",
     "build": "pnpm -r --if-present build",
     "check": "pnpm -r --if-present check",
-    "desktop": "pnpm --filter @dossier/desktop dev",
+    "desktop": "pnpm --filter @docomply/desktop dev",
     "desktop:tauri": "node ./tooling/scripts/run-powershell.mjs ./tooling/scripts/dev.ps1 -Tauri",
     "runtime": "node ./tooling/scripts/run-powershell.mjs ./tooling/scripts/runtime.ps1",
     "demo": "node ./tooling/scripts/run-powershell.mjs ./tooling/scripts/run-demo.ps1",

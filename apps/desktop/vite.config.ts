@@ -9,9 +9,9 @@ export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: {
-      "@dossier/ui-kit": path.resolve(rootDir, "packages/ui-kit/src/index.ts"),
-      "@dossier/contracts": path.resolve(rootDir, "packages/contracts/src/index.ts"),
-      "@dossier/sample-data": path.resolve(rootDir, "packages/sample-data/src/index.ts")
+      "@docomply/ui-kit": path.resolve(rootDir, "packages/ui-kit/src/index.ts"),
+      "@docomply/contracts": path.resolve(rootDir, "packages/contracts/src/index.ts"),
+      "@docomply/sample-data": path.resolve(rootDir, "packages/sample-data/src/index.ts")
     }
   },
   test: {

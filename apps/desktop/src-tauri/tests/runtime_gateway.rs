@@ -1,5 +1,5 @@
-use dossier_desktop_lib::runtime_gateway::RuntimeGateway;
-use dossier_desktop_lib::storage::{
+use docomply_desktop_lib::runtime_gateway::RuntimeGateway;
+use docomply_desktop_lib::storage::{
     copy_artifact_to_destination, initialize_workspace, list_artifact_manifests, list_documents,
     register_document, resolve_runtime_root,
 };
@@ -7,13 +7,13 @@ use std::path::PathBuf;
 
 #[test]
 fn runtime_gateway_builds_python_bootstrap() {
-    let gateway = RuntimeGateway::new(PathBuf::from("D:/working/Dossier/apps/local-runtime"));
+    let gateway = RuntimeGateway::new(PathBuf::from("D:/working/docomply/apps/local-runtime"));
     let bootstrap = gateway.bootstrap();
 
     assert_eq!(bootstrap.command, "python");
     assert_eq!(
         bootstrap.args,
-        vec!["-m".to_string(), "dossier_runtime".to_string()]
+        vec!["-m".to_string(), "docomply_runtime".to_string()]
     );
     assert_ne!(bootstrap.port, 0);
     assert!(bootstrap.base_url.starts_with("http://127.0.0.1:"));
@@ -22,8 +22,8 @@ fn runtime_gateway_builds_python_bootstrap() {
 
 #[test]
 fn runtime_gateway_allocates_independent_loopback_ports() {
-    let first = RuntimeGateway::new(PathBuf::from("D:/working/Dossier/apps/local-runtime"));
-    let second = RuntimeGateway::new(PathBuf::from("D:/working/Dossier/apps/local-runtime"));
+    let first = RuntimeGateway::new(PathBuf::from("D:/working/docomply/apps/local-runtime"));
+    let second = RuntimeGateway::new(PathBuf::from("D:/working/docomply/apps/local-runtime"));
 
     assert_ne!(first.bootstrap().port, 0);
     assert_ne!(second.bootstrap().port, 0);
@@ -42,14 +42,14 @@ fn runtime_root_prefers_bundled_resource_dir() {
 }
 
 #[test]
-fn workspace_initializer_creates_dossier_state_tree() {
+fn workspace_initializer_creates_docomply_state_tree() {
     let temp_dir = tempfile::tempdir().expect("temp dir should be created");
     let paths = initialize_workspace(temp_dir.path()).expect("workspace should initialize");
 
-    assert!(temp_dir.path().join(".dossier/state").exists());
-    assert!(temp_dir.path().join(".dossier/artifacts").exists());
+    assert!(temp_dir.path().join(".docomply/state").exists());
+    assert!(temp_dir.path().join(".docomply/artifacts").exists());
     assert!(
-        paths.state_dir.ends_with(".dossier\\state") || paths.state_dir.ends_with(".dossier/state")
+        paths.state_dir.ends_with(".docomply\\state") || paths.state_dir.ends_with(".docomply/state")
     );
 }
 
@@ -74,7 +74,7 @@ fn document_registry_persists_local_documents() {
     assert!(
         temp_dir
             .path()
-            .join(".dossier/artifacts")
+            .join(".docomply/artifacts")
             .join(documents[0].artifact_ref.trim_start_matches("artifact://"))
             .exists()
     );
@@ -92,7 +92,7 @@ fn artifact_copy_saves_to_requested_destination() {
     let temp_dir = tempfile::tempdir().expect("temp dir should be created");
     initialize_workspace(temp_dir.path()).expect("workspace should initialize");
 
-    let artifact_dir = temp_dir.path().join(".dossier/state/runtime/artifacts");
+    let artifact_dir = temp_dir.path().join(".docomply/state/runtime/artifacts");
     std::fs::create_dir_all(&artifact_dir).expect("artifact dir should exist");
     std::fs::write(artifact_dir.join("demo.json"), br#"{"ok":true}"#)
         .expect("artifact should be written");

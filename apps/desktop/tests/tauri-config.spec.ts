@@ -11,7 +11,7 @@ describe("tauri desktop config", () => {
 
     expect(config.build.beforeBuildCommand).toContain("pnpm --dir ../.. build");
     expect(config.build.beforeBuildCommand).toContain("prepare-runtime-resource.mjs");
-    expect(config.build.beforeDevCommand).toContain("pnpm --dir ../.. --filter @dossier/desktop dev");
+    expect(config.build.beforeDevCommand).toContain("pnpm --dir ../.. --filter @docomply/desktop dev");
     expect(config.build.beforeDevCommand).toContain("--host 127.0.0.1 --port 5173");
   });
 

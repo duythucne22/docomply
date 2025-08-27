@@ -14,7 +14,7 @@ async def lifespan(app: FastAPI):
     yield
     logger.info("Shutting down...")
 
-app = FastAPI(title="Dossier Runtime API", lifespan=lifespan)
+app = FastAPI(title="docomply Runtime API", lifespan=lifespan)
 
 class RunPayload(BaseModel):
     document_id: str

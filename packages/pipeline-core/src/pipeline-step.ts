@@ -1,4 +1,4 @@
-import type { PipelineStep } from "@dossier/contracts";
+import type { PipelineStep } from "@docomply/contracts";
 
 export interface PipelinePlan {
   pipelineId: string;

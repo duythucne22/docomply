@@ -1,17 +1,17 @@
 {
-  "name": "@dossier/benchmark",
+  "name": "@docomply/benchmark",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "main": "./dist/run_benchmark.js",
   "types": "./dist/run_benchmark.d.ts",
   "scripts": {
-    "bench": "pnpm --filter @dossier/sample-data build && pnpm build && node ./dist/run_benchmark.js",
+    "bench": "pnpm --filter @docomply/sample-data build && pnpm build && node ./dist/run_benchmark.js",
     "build": "tsc -p tsconfig.json",
     "check": "tsc -p tsconfig.json --noEmit",
-    "test": "pnpm --filter @dossier/sample-data build && vitest run"
+    "test": "pnpm --filter @docomply/sample-data build && vitest run"
   },
   "dependencies": {
-    "@dossier/sample-data": "workspace:*"
+    "@docomply/sample-data": "workspace:*"
   }
 }

@@ -43,8 +43,8 @@ pub struct ArtifactManifest {
 }
 
 pub fn initialize_workspace(root: &Path) -> std::io::Result<WorkspacePaths> {
-    let state_dir = root.join(".dossier").join("state");
-    let artifacts_dir = root.join(".dossier").join("artifacts");
+    let state_dir = root.join(".docomply").join("state");
+    let artifacts_dir = root.join(".docomply").join("artifacts");
 
     fs::create_dir_all(&state_dir)?;
     fs::create_dir_all(&artifacts_dir)?;
@@ -180,7 +180,7 @@ fn import_source_artifact(
         .map(|extension| format!(".{extension}"))
         .unwrap_or_else(|| ".bin".to_string());
     let artifact_name = format!("{sha256}{suffix}");
-    let artifacts_dir = workspace_root.join(".dossier").join("artifacts");
+    let artifacts_dir = workspace_root.join(".docomply").join("artifacts");
     fs::create_dir_all(&artifacts_dir)?;
     let target = artifacts_dir.join(&artifact_name);
     if !target.exists() {
@@ -244,7 +244,7 @@ pub fn copy_artifact_to_destination(
             std::io::Error::new(std::io::ErrorKind::InvalidInput, "invalid artifact ref")
         })?;
     let source_path = workspace_root
-        .join(".dossier")
+        .join(".docomply")
         .join("state")
         .join("runtime")
         .join("artifacts")
@@ -279,14 +279,14 @@ fn save_documents(
 
 fn documents_registry_path(workspace_root: &Path) -> PathBuf {
     workspace_root
-        .join(".dossier")
+        .join(".docomply")
         .join("state")
         .join("documents.json")
 }
 
 fn artifact_manifest_path(workspace_root: &Path) -> PathBuf {
     workspace_root
-        .join(".dossier")
+        .join(".docomply")
         .join("state")
         .join("artifacts.json")
 }

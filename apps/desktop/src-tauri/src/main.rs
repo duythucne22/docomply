@@ -1,3 +1,3 @@
 fn main() {
-    dossier_desktop_lib::run();
+    docomply_desktop_lib::run();
 }

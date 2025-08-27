@@ -42,5 +42,5 @@ pub fn run() {
             commands::install_provider
         ])
         .run(tauri::generate_context!())
-        .expect("error while running Dossier desktop kernel");
+        .expect("error while running docomply desktop kernel");
 }

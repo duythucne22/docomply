@@ -1,4 +1,4 @@
-from dossier_runtime.repair.engine import run_repair_pass
+from docomply_runtime.repair.engine import run_repair_pass
 
 
 def test_repair_engine_resolves_low_confidence_warning() -> None:

@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { StandardPageShell } from "../../app/layout/StandardPageShell.js";
-import { ProviderManifest } from "@dossier/contracts/src/provider.js";
+import { ProviderManifest } from "@docomply/contracts/src/provider.js";
 
 const mockProviders: ProviderManifest[] = [
   {
@@ -10,13 +10,13 @@ const mockProviders: ProviderManifest[] = [
     provider_type: "ocr_printed",
     version: "1.0",
     capabilities: ["ocr", "vision"],
-    input_contract: "dossier.vision.v1",
-    output_contract: "dossier.text.v1",
+    input_contract: "docomply.vision.v1",
+    output_contract: "docomply.text.v1",
     adapter: { source: "local_pack", requires_api_key: false, size_bytes: 125000000 },
     install_state: "installed",
     checksum: "sha256:local-image-ocr",
     local_path: "runtime/providers/ocr_image",
-    license_ref: "Dossier pilot adapter",
+    license_ref: "docomply pilot adapter",
     resource_profile: { cpu: 2, memory: "500MB" },
     privacy_profile: { local_only: true },
     health_status: "healthy"
@@ -27,8 +27,8 @@ const mockProviders: ProviderManifest[] = [
     provider_type: "structured_parser",
     version: "0.1",
     capabilities: ["structured_parse", "tables", "rag_chunks"],
-    input_contract: "dossier.text.v1",
-    output_contract: "dossier.document_graph.v1",
+    input_contract: "docomply.text.v1",
+    output_contract: "docomply.document_graph.v1",
     adapter: { source: "local_pack", requires_api_key: false, size_bytes: 64000000 },
     install_state: "installed",
     checksum: "sha256:structured-parser-docling-local",
@@ -40,12 +40,12 @@ const mockProviders: ProviderManifest[] = [
   },
   {
     provider_id: "gpt-4o",
-    provider_name: "GPT-4o (Dossier Cloud)",
+    provider_name: "GPT-4o (docomply Cloud)",
     provider_type: "field_extractor",
     version: "1.0",
     capabilities: ["extraction", "reasoning"],
-    input_contract: "dossier.text.v1",
-    output_contract: "dossier.json.v1",
+    input_contract: "docomply.text.v1",
+    output_contract: "docomply.json.v1",
     adapter: { source: "cloud", requires_api_key: false },
     install_state: "available",
     license_ref: "Cloud provider terms",
@@ -59,8 +59,8 @@ const mockProviders: ProviderManifest[] = [
     provider_type: "copilot",
     version: "1.0",
     capabilities: ["chat", "reasoning"],
-    input_contract: "dossier.chat.v1",
-    output_contract: "dossier.chat.v1",
+    input_contract: "docomply.chat.v1",
+    output_contract: "docomply.chat.v1",
     adapter: { source: "ollama", requires_api_key: false, model_id: "llama3", size_bytes: 4700000000 },
     install_state: "uninstalled",
     checksum: "sha256:llama3-catalog-placeholder",
@@ -75,8 +75,8 @@ const mockProviders: ProviderManifest[] = [
     provider_type: "ocr_handwriting",
     version: "1.0",
     capabilities: ["ocr", "layout"],
-    input_contract: "dossier.vision.v1",
-    output_contract: "dossier.layout.v1",
+    input_contract: "docomply.vision.v1",
+    output_contract: "docomply.layout.v1",
     adapter: { source: "api", requires_api_key: true },
     install_state: "uninstalled",
     license_ref: "Azure service terms",

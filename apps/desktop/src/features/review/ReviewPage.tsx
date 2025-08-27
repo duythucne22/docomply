@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { createActionRegistry, formatShortcut, type DossierAction } from "../../app/actions/actionRegistry.js";
+import { createActionRegistry, formatShortcut, type docomplyAction } from "../../app/actions/actionRegistry.js";
 import { WorkstationShell } from "../../app/layout/WorkstationShell.js";
 import { DocumentViewerShell } from "../../app/layout/DocumentViewerShell.js";
 import { DocumentInspectorShell } from "../../app/layout/DocumentInspectorShell.js";
@@ -73,7 +73,7 @@ export function ReviewPage() {
   };
 
   const reviewActions = useMemo(() => {
-    const actions: DossierAction[] = [
+    const actions: docomplyAction[] = [
       { id: "review.next_warning", label: "Next warning", shortcut: "J", run: () => setSelectedTaskIndex((current) => Math.min(current + 1, Math.max(reviewTasks.length - 1, 0))) },
       { id: "review.previous_warning", label: "Previous warning", shortcut: "K", run: () => setSelectedTaskIndex((current) => Math.max(current - 1, 0)) },
       { id: "review.edit_candidate", label: "Edit candidate", shortcut: "E", disabled: () => !editableField, run: () => editInputRef.current?.focus() },

@@ -35,7 +35,7 @@ class Observation(Base):
     payload: Mapped[Dict[str, Any]] = mapped_column(JSON)
 
 os.makedirs(settings.state_root, exist_ok=True)
-db_path = os.path.join(settings.state_root, "dossier.db")
+db_path = os.path.join(settings.state_root, "docomply.db")
 DATABASE_URL = f"sqlite+aiosqlite:///{db_path}"
 
 engine = create_async_engine(

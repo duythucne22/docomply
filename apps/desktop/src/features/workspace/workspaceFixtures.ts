@@ -1,4 +1,4 @@
-import { sampleFixtureById, sampleFixtures, type SampleFixture } from "@dossier/sample-data";
+import { sampleFixtureById, sampleFixtures, type SampleFixture } from "@docomply/sample-data";
 
 export const defaultWorkspaceFixtureId = "finance_clean_invoice";
 

@@ -13,13 +13,13 @@ use tauri::State;
 
 #[tauri::command]
 pub fn set_api_key(service: String, key: String) -> Result<(), String> {
-    let entry = Entry::new("Dossier", &service).map_err(|e| e.to_string())?;
+    let entry = Entry::new("docomply", &service).map_err(|e| e.to_string())?;
     entry.set_password(&key).map_err(|e| e.to_string())
 }
 
 #[tauri::command]
 pub fn get_api_key(service: String) -> Result<Option<String>, String> {
-    let entry = Entry::new("Dossier", &service).map_err(|e| e.to_string())?;
+    let entry = Entry::new("docomply", &service).map_err(|e| e.to_string())?;
     match entry.get_password() {
         Ok(pwd) => Ok(Some(pwd)),
         Err(keyring::Error::NoEntry) => Ok(None),

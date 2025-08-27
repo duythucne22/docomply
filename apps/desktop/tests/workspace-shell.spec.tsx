@@ -7,7 +7,7 @@ import { AppShell } from "../src/app/layout/AppShell.js";
 import { WorkspacePage } from "../src/features/workspace/WorkspacePage.js";
 
 describe("workspace shell", () => {
-  it("renders the dossier shell and workspace layout", async () => {
+  it("renders the docomply shell and workspace layout", async () => {
     render(
       <RuntimeProvider>
         <MemoryRouter initialEntries={["/workspace?fixture=finance_risk_invoice"]}>
@@ -24,7 +24,7 @@ describe("workspace shell", () => {
       expect(screen.getByText("Runtime ready (desktop simulator)")).toBeInTheDocument();
     });
 
-    expect(screen.getByText("Dossier")).toBeInTheDocument();
+    expect(screen.getByText("docomply")).toBeInTheDocument();
     expect(screen.getByText("Workspace")).toBeInTheDocument();
     expect(screen.getByTestId("workstation-shell")).toBeInTheDocument();
     expect(screen.getByTestId("document-rail")).toBeInTheDocument();

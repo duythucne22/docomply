@@ -1,8 +1,8 @@
-from dossier_runtime.providers.layout import layout_provider
-from dossier_runtime.providers.ocr_printed import ocr_printed_provider
-from dossier_runtime.providers.probe import probe_provider
-from dossier_runtime.providers.structured_parser import structured_parser_provider
-from dossier_runtime.providers.table_parser import table_parser_provider
+from docomply_runtime.providers.layout import layout_provider
+from docomply_runtime.providers.ocr_printed import ocr_printed_provider
+from docomply_runtime.providers.probe import probe_provider
+from docomply_runtime.providers.structured_parser import structured_parser_provider
+from docomply_runtime.providers.table_parser import table_parser_provider
 
 
 def test_probe_provider_recommends_schema_workflow_when_schema_present() -> None:

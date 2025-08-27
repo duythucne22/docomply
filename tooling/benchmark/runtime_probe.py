@@ -12,7 +12,7 @@ RUNTIME_SRC = REPO_ROOT / "apps" / "local-runtime" / "src"
 if str(RUNTIME_SRC) not in sys.path:
     sys.path.insert(0, str(RUNTIME_SRC))
 
-from dossier_runtime.runner import RuntimeRunner  # noqa: E402
+from docomply_runtime.runner import RuntimeRunner  # noqa: E402
 
 
 def artifact_payload_for_fixture(fixture: dict) -> bytes:
@@ -81,7 +81,7 @@ def run_fixture(runner: RuntimeRunner, fixture: dict) -> dict:
 
 def main() -> None:
     fixtures = json.load(sys.stdin)
-    with tempfile.TemporaryDirectory(prefix="dossier-benchmark-", ignore_cleanup_errors=True) as temp_dir:
+    with tempfile.TemporaryDirectory(prefix="docomply-benchmark-", ignore_cleanup_errors=True) as temp_dir:
         runner = RuntimeRunner(Path(temp_dir))
         observations = [run_fixture(runner, fixture) for fixture in fixtures]
     print(json.dumps(observations, ensure_ascii=False))

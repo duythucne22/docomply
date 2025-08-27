@@ -18,7 +18,7 @@ export function InboxPage() {
   return (
     <StandardPageShell
       title="Inbox"
-      description="Import documents, choose a processing mode, and route work into the local Dossier runtime."
+      description="Import documents, choose a processing mode, and route work into the local docomply runtime."
       headerContent={<div className="header-status"><span className="runtime-dot" /><span>Desktop mode: {describeDesktopMode(mode)}.</span></div>}
       wide={true}
     >

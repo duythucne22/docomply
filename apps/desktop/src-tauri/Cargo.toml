@@ -1,12 +1,12 @@
 [package]
-name = "dossier-desktop"
+name = "docomply-desktop"
 version = "0.1.0"
-description = "Dossier desktop kernel"
-authors = ["Dossier"]
+description = "docomply desktop kernel"
+authors = ["docomply"]
 edition = "2024"
 
 [lib]
-name = "dossier_desktop_lib"
+name = "docomply_desktop_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]

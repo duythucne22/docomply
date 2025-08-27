@@ -1,4 +1,4 @@
-import type { SampleFixture } from "@dossier/sample-data";
+import type { SampleFixture } from "@docomply/sample-data";
 
 export interface DesktopRuntimeStatus {
   runtime_kind: string;
@@ -230,8 +230,8 @@ function createBrowserMockGateway(): DesktopGateway {
       return {
         workspace: {
           root: "browser-mock-workspace",
-          state_dir: "browser-mock-workspace/.dossier/state",
-          artifacts_dir: "browser-mock-workspace/.dossier/artifacts"
+          state_dir: "browser-mock-workspace/.docomply/state",
+          artifacts_dir: "browser-mock-workspace/.docomply/artifacts"
         },
         runtime: {
           runtime_kind: "browser-mock",
@@ -247,8 +247,8 @@ function createBrowserMockGateway(): DesktopGateway {
     async initializeWorkspace() {
       return {
         root: "browser-mock-workspace",
-        state_dir: "browser-mock-workspace/.dossier/state",
-        artifacts_dir: "browser-mock-workspace/.dossier/artifacts"
+        state_dir: "browser-mock-workspace/.docomply/state",
+        artifacts_dir: "browser-mock-workspace/.docomply/artifacts"
       };
     },
     async ensureRuntime() {

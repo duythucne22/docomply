@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
-import { createActionRegistry, formatShortcut, type DossierAction } from "../src/app/actions/actionRegistry.js";
+import { createActionRegistry, formatShortcut, type docomplyAction } from "../src/app/actions/actionRegistry.js";
 
 describe("action registry", () => {
   it("returns only enabled actions and executes the selected command", async () => {
     const run = vi.fn();
-    const actions: DossierAction[] = [
+    const actions: docomplyAction[] = [
       { id: "review.next_warning", label: "Next warning", shortcut: "J", run },
       { id: "review.approve_export", label: "Approve and export", shortcut: "Ctrl+Enter", disabled: () => true, run: vi.fn() }
     ];

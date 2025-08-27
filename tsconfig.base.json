@@ -15,12 +15,12 @@
     "baseUrl": ".",
     "jsx": "react-jsx",
     "paths": {
-      "@dossier/contracts": ["packages/contracts/src/index.ts"],
-      "@dossier/pipeline-core": ["packages/pipeline-core/src/index.ts"],
-      "@dossier/provider-sdk": ["packages/provider-sdk/src/index.ts"],
-      "@dossier/domain-packs": ["packages/domain-packs/src/index.ts"],
-      "@dossier/sample-data": ["packages/sample-data/src/index.ts"],
-      "@dossier/ui-kit": ["packages/ui-kit/src/index.ts"]
+      "@docomply/contracts": ["packages/contracts/src/index.ts"],
+      "@docomply/pipeline-core": ["packages/pipeline-core/src/index.ts"],
+      "@docomply/provider-sdk": ["packages/provider-sdk/src/index.ts"],
+      "@docomply/domain-packs": ["packages/domain-packs/src/index.ts"],
+      "@docomply/sample-data": ["packages/sample-data/src/index.ts"],
+      "@docomply/ui-kit": ["packages/ui-kit/src/index.ts"]
     }
   }
 }

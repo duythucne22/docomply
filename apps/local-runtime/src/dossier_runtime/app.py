@@ -42,18 +42,18 @@ class CancelRunRequest(BaseModel):
 
 
 def create_app(state_root: Path | None = None, launch_token: str | None = None) -> FastAPI:
-    resolved_state_root = state_root or Path(os.environ.get("DOSSIER_STATE_ROOT", ".dossier/runtime"))
-    resolved_launch_token = launch_token if launch_token is not None else os.environ.get("DOSSIER_RUNTIME_TOKEN")
+    resolved_state_root = state_root or Path(os.environ.get("docomply_STATE_ROOT", ".docomply/runtime"))
+    resolved_launch_token = launch_token if launch_token is not None else os.environ.get("docomply_RUNTIME_TOKEN")
     runner = RuntimeRunner(resolved_state_root)
 
-    def require_runtime_token(x_dossier_runtime_token: str | None = Header(default=None)) -> None:
+    def require_runtime_token(x_docomply_runtime_token: str | None = Header(default=None)) -> None:
       if not resolved_launch_token:
         return
-      if x_dossier_runtime_token != resolved_launch_token:
+      if x_docomply_runtime_token != resolved_launch_token:
         raise HTTPException(status_code=401, detail="invalid runtime launch token")
 
     app = FastAPI(
-      title="Dossier Local Runtime",
+      title="docomply Local Runtime",
       version="0.1.0",
       dependencies=[Depends(require_runtime_token)],
     )

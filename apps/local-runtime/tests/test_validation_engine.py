@@ -1,5 +1,5 @@
-from dossier_runtime.extraction.field_mapper import extract_fields
-from dossier_runtime.validation.engine import validate_fields
+from docomply_runtime.extraction.field_mapper import extract_fields
+from docomply_runtime.validation.engine import validate_fields
 
 
 def test_validation_detects_total_mismatch() -> None:

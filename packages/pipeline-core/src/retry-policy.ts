@@ -1,4 +1,4 @@
-import type { RetryPolicy } from "@dossier/contracts";
+import type { RetryPolicy } from "@docomply/contracts";
 
 export function shouldRetry(attempt: number, retryPolicy: RetryPolicy): boolean {
   return attempt < retryPolicy.max_attempts;

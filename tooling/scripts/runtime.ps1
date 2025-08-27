@@ -11,19 +11,19 @@ $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 $runtimeRoot = Join-Path $repoRoot "apps\local-runtime"
 
 if ([string]::IsNullOrWhiteSpace($StateRoot)) {
-    $StateRoot = Join-Path $repoRoot ".dossier\runtime"
+    $StateRoot = Join-Path $repoRoot ".docomply\runtime"
 }
 
 Push-Location $runtimeRoot
 try {
     $env:PYTHONPATH = "src"
-    $env:DOSSIER_RUNTIME_HOST = $RuntimeHost
-    $env:DOSSIER_RUNTIME_PORT = "$Port"
-    $env:DOSSIER_STATE_ROOT = $StateRoot
+    $env:DOCOMPLY_RUNTIME_HOST = $RuntimeHost
+    $env:DOCOMPLY_RUNTIME_PORT = "$Port"
+    $env:DOCOMPLY_STATE_ROOT = $StateRoot
     if (-not [string]::IsNullOrWhiteSpace($Token)) {
-        $env:DOSSIER_RUNTIME_TOKEN = $Token
+        $env:DOCOMPLY_RUNTIME_TOKEN = $Token
     }
-    python -m dossier_runtime
+    python -m docomply_runtime
 }
 finally {
     Pop-Location

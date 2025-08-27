@@ -30,7 +30,7 @@ target/
 src-tauri/target/
 
 # Runtime state and artifacts
-.dossier/
+.docomply/
 artifacts/
 model-cache/
 apps/desktop/src-tauri/runtime-resource/

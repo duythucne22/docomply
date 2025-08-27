@@ -19,7 +19,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'pnpm --filter @dossier/desktop dev',
+    command: 'pnpm --filter @docomply/desktop dev',
     url: 'http://localhost:5173',
     reuseExistingServer: !process.env.CI,
   },

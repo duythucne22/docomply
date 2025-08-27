@@ -2,7 +2,7 @@ from pathlib import Path
 
 from fastapi.testclient import TestClient
 
-from dossier_runtime.app import create_app
+from docomply_runtime.app import create_app
 
 
 def test_runtime_api_health_and_run_lifecycle(tmp_path: Path) -> None:
@@ -90,6 +90,6 @@ def test_runtime_api_rejects_requests_without_launch_token(tmp_path: Path) -> No
     unauthorized = client.get("/health")
     assert unauthorized.status_code == 401
 
-    authorized = client.get("/health", headers={"x-dossier-runtime-token": "test-token"})
+    authorized = client.get("/health", headers={"x-docomply-runtime-token": "test-token"})
     assert authorized.status_code == 200
     assert authorized.json()["status"] == "ok"

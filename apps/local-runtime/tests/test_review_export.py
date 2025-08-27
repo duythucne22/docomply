@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from dossier_runtime.runner import RuntimeRunner
+from docomply_runtime.runner import RuntimeRunner
 
 
 def invoice_payload(document_id: str) -> dict:
